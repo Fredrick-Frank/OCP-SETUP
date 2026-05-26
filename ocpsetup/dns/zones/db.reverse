@@ -1,0 +1,21 @@
+$TTL    604800
+@       IN      SOA     haproxy.cluster1.local. contact.cluster1.local (
+                  1     ; Serial
+             604800     ; Refresh
+              86400     ; Retry
+            2419200     ; Expire
+             604800     ; Minimum
+)
+
+  IN      NS      haproxy.cluster1.local.
+
+1      IN    PTR    haproxy.cluster1.local.
+1      IN    PTR    api.devopupi.cluster1.local.
+1      IN    PTR    api-int.devopupi.cluster1.local.
+;
+5    IN    PTR    cp-1.devopupi.cluster1.local.
+6    IN    PTR    cp-2.devopupi.cluster1.local.
+7    IN    PTR    cp-3.devopupi.cluster1.local.
+;
+8    IN    PTR    w-1.devopupi.cluster1.local.
+9    IN    PTR    w-2.devopupi.cluster1.local.

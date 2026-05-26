@@ -1,0 +1,40 @@
+$TTL    604800
+@       IN      SOA     haproxy.cluster1.local. contact.cluster1.local (
+                  1     ; Serial
+             604800     ; Refresh
+              86400     ; Retry
+            2419200     ; Expire
+             604800     ; Minimum
+)
+        IN      NS      haproxy.cluster1.local.
+
+haproxy.cluster1.local.          IN      A       192.168.32.1
+
+devopupi.cluster1.local.         IN      A       192.168.32.1
+
+; Control Plane Nodes
+cp-1.devopupi.cluster1.local.         IN      A      192.168.32.5
+cp-2.devopupi.cluster1.local.         IN      A      192.168.32.6
+cp-3.devopupi.cluster1.local.         IN      A      192.168.32.7
+
+; Worker Nodes
+w-1.devopupi.cluster1.local.        IN      A      192.168.32.8
+w-2.devopupi.cluster1.local.        IN      A      192.168.32.9
+
+; OpenShift Internal - Load balancer
+api.devopupi.cluster1.local.        IN    A    192.168.32.1
+api-int.devopupi.cluster1.local.    IN    A    192.168.32.1
+*.apps.devopupi.cluster1.local.     IN    A    192.168.32.1
+
+; ETCD Cluster
+etcd-0.devopupi.cluster1.local.    IN    A     192.168.32.5
+etcd-1.devopupi.cluster1.local.    IN    A     192.168.32.6
+etcd-2.devopupi.cluster1.local.    IN    A     192.168.32.7
+
+; OpenShift Internal SRV records (cluster name = devopupi)
+_etcd-server-ssl._tcp.devopupi.cluster1.local.    86400     IN    SRV     0    10    2380    etcd-0.devopupi
+_etcd-server-ssl._tcp.devopupi.cluster1.local.    86400     IN    SRV     0    10    2380    etcd-1.devopupi
+_etcd-server-ssl._tcp.devopupi.cluster1.local.    86400     IN    SRV     0    10    2380    etcd-2.devopupi
+
+oauth-openshift.apps.devopupi.cluster1.local.     IN     A     192.168.32.1
+console-openshift-console.apps.devopupi.cluster1.local.     IN     A     192.168.32.1
